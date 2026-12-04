@@ -4,7 +4,7 @@ name: CI
 # Runs on every push and pull request; the workflow fails if any test fails.
 on:
   push:
-    branches: [main, develop, "feature/**"]
+    branches: [main, develop, "feature/**", "upgrade/net10"]
   pull_request:
     branches: [main, develop]
 
@@ -27,7 +27,7 @@ jobs:
 
       - uses: actions/setup-dotnet@v4
         with:
-          dotnet-version: 8.0.x
+          dotnet-version: 10.0.x
 
       - name: Restore NuGet packages
         run: dotnet restore EventManagement.sln
